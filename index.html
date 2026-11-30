@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Auto Rally</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="game-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud">
+      <div class="hud-item">
+        <span class="hud-label">LAP</span>
+        <span id="hud-lap" class="hud-value">1 / 3</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">TIME</span>
+        <span id="hud-time" class="hud-value">00:00.00</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">COINS</span>
+        <span id="hud-coins" class="hud-value">0</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">BEST</span>
+        <span id="hud-best" class="hud-value">--:--.--</span>
+      </div>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute sound" title="Mute / Unmute">
+        🔊
+      </button>
+    </header>
+
+    <!-- Game Canvas Container -->
+    <main class="canvas-wrap">
+      <canvas id="game-canvas" width="420" height="680"></canvas>
+
+      <!-- Boost indicator pill -->
+      <div id="boost-badge" class="boost-badge hidden">⚡ TURBO BOOST!</div>
+
+      <!-- Start Overlay -->
+      <div id="start-overlay" class="overlay">
+        <div class="card">
+          <div class="logo-emoji">🛺</div>
+          <h1>AUTO RALLY</h1>
+          <p class="subtitle">Dodge obstacles, grab coins &amp; nitro, and finish 3 laps as fast as you can!</p>
+          <div class="controls-hint">
+            <span>⬅️ ➡️ Arrow keys / A D</span>
+            <span>📱 Tap or hold Left / Right</span>
+          </div>
+          <p class="best-line">Best Time: <strong id="start-best">--:--.--</strong></p>
+          <button id="start-btn" class="primary-btn" type="button">START RACE</button>
+        </div>
+      </div>
+
+      <!-- Finish Overlay -->
+      <div id="finish-overlay" class="overlay hidden">
+        <div class="card">
+          <div class="logo-emoji">🏁</div>
+          <h2>RACE COMPLETE!</h2>
+          <p id="new-record-badge" class="record-badge hidden">🏆 NEW BEST TIME!</p>
+          <div class="results-grid">
+            <div class="result-box">
+              <span class="result-label">Final Time</span>
+              <span id="final-time" class="result-val">00:00.00</span>
+            </div>
+            <div class="result-box">
+              <span class="result-label">Best Time</span>
+              <span id="final-best" class="result-val">--:--.--</span>
+            </div>
+            <div class="result-box">
+              <span class="result-label">Coins</span>
+              <span id="final-coins" class="result-val">0</span>
+            </div>
+          </div>
+          <button id="restart-btn" class="primary-btn" type="button">RACE AGAIN</button>
+        </div>
+      </div>
+    </main>
+
+    <!-- Mobile Touch Controls -->
+    <footer class="touch-controls" aria-label="Touch controls">
+      <button id="btn-left" class="touch-btn" type="button" aria-label="Steer Left">◀ LEFT</button>
+      <button id="btn-right" class="touch-btn" type="button" aria-label="Steer Right">RIGHT ▶</button>
+    </footer>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
